@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title><b>Calculator</b></title>
+</head>
+<style>
+    
+    body {
+        font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        text-align: center;
+        background-color:palevioletred;
+        margin-top: 50px;
+    }
+    .calculator{
+display:inline-block;
+border:2px lightpink;
+padding:10px;
+border-radius:15px;
+background-color: rgb(228, 165, 186);
+box-shadow: 0px 4px 10px rgba(174, 109, 159, 0.1);
+    }
+    input{
+        width:210px;
+        height:45px;
+        font-size:larger;
+        text-align:right;
+        margin-bottom:10px;
+        border-radius:8px;
+        border: 1px rgb(230, 96, 141);
+        padding-right: 10px;
+
+    }
+    button{
+        width:50px;
+        height:50px;
+        font-size:18px;
+        margin:3px;
+        border-radius:6px;
+        border:none;
+        cursor:pointer;
+
+    }
+    button:hover{
+        opacity:0.85;
+    }
+    .number{
+        background-color: pink;
+        color:white;
+        font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    }
+    .operator{
+        background-color: pink;
+        color:white;
+        font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    }
+    .equal{
+        background-color: pink;
+        color:white;
+        font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    }
+    .clear{
+        background-color: pink;
+        color:white;
+        font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    }
+</style>
+
+<body>
+    
+    <h2 style="color:ivory;">Barbie Calculator</h2>
+    <div class="calculator">
+        <input type="text" id="display" disabled>
+        <br>
+        <button class="number" onclick="append('7')">7</button>
+        <button class="number" onclick="append('8')">8</button>
+        <button class="number" onclick="append('9')">9</button>
+        <button class="operator" onclick="append('/')">/</button>
+        <br>
+        <button class="number" onclick="append('4')">4</button>
+        <button class="number" onclick="append('5')">5</button>
+        <button class="number" onclick="append('6')">6</button>
+        <button class="operator" onclick="append('*')">*</button>
+        <br>
+        <button class="number" onclick="append('1')">1</button>
+        <button class="number" onclick="append('2')">2</button>
+        <button class="number" onclick="append('3')">3</button>
+        <button class="operator" onclick="append('-')">-</button>
+        <br>
+        <button class="number" onclick="append('0')">0</button>
+        <button class="number" onclick="append('.')">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+        <button class="operator" onclick="append('+')">+</button>
+        <br>
+        <button class="clear" onclick="clearDisplay()">C</button>
+    </div>
+    <script>
+        function append(value) {
+            document.getElementById("display").value += value;
+        }
+        function clearDisplay() {
+                document.getElementById("display").value = "";
+            }
+            function calculate() {
+                   try{ document.getElementById("display").value=eval(document.getElementById("display").value);
+                } catch{
+                    document.getElementById("display").value="Error";
+                }
+            }
+    </script>
+</body>
+
+</html>
